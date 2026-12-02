@@ -115,3 +115,21 @@ kbd { font: inherit; font-size: .8rem; border: 1px solid #8a877f; border-radius:
 .success:focus { outline: 3px solid var(--focus); }
 .combo-list li.request-row { border-top: 1px solid var(--line); margin-top: .25rem; font-style: italic; }
 .saved-note { margin: 0 0 .5rem; font-size: .9rem; color: var(--muted); }
+
+/* Polish */
+::placeholder { color: #6b6862; opacity: 1; }
+.search-input:disabled { background: #efede8; cursor: progress; }
+.notice { max-width: 56rem; margin: 1rem auto; padding: 0 1rem; }
+.link { min-height: 2.75rem; padding: .6rem .25rem; }
+.combo-input { text-overflow: ellipsis; }
+.combo-list li { min-height: 2.75rem; display: flex; align-items: center; }
+.search .combo-list li { justify-content: space-between; }
+body { overflow-wrap: anywhere; }
+@media (max-width: 380px) {
+  main { padding-inline: .5rem; }
+  .selector, .result { padding: 1rem; }
+  .product { flex-direction: column; align-items: flex-start; }
+}
+@media (forced-colors: active) {
+  .combo-list li.active, .choice input:checked + span { outline: 2px solid Highlight; }
+}

@@ -18,17 +18,19 @@ export function createSearch({ data, onPick }) {
     autocapitalize: 'off',
     spellcheck: 'false',
     enterkeyhint: 'go',
-    placeholder: 'Try “24 camry hybrid” or “7 seat model y”',
+    placeholder: 'e.g. “24 camry hybrid”',
     'aria-autocomplete': 'list',
     'aria-expanded': 'false',
     'aria-controls': 'smart-search-list',
   });
   const list = h('ul', { id: 'smart-search-list', class: 'combo-list', role: 'listbox', 'aria-label': 'Matching vehicles', hidden: true });
+  const status = h('div', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
   const el = h(
     'div',
     { class: 'search' },
     h('label', { for: 'smart-search' }, 'Search for your vehicle ', h('kbd', { 'aria-hidden': 'true' }, '/')),
     h('div', { class: 'combo' }, input, list),
+    status,
   );
 
   // Last row of the list, so a vehicle we do not list still has somewhere to go.
@@ -45,10 +47,12 @@ export function createSearch({ data, onPick }) {
     list.replaceChildren(
       ...(shown.length
         ? shown.map((s, i) =>
-            h('li', { id: `ss-o${i}`, role: 'option', class: `${i === active ? 'active' : ''}${s.request ? ' request-row' : ''}` }, h('span', { class: 'sug-label' }, s.label), h('span', { class: 'sug-detail' }, s.detail)),
+            h('li', { id: `ss-o${i}`, role: 'option', 'aria-selected': String(i === active), class: `${i === active ? 'active' : ''}${s.request ? ' request-row' : ''}` }, h('span', { class: 'sug-label' }, s.label), h('span', { class: 'sug-detail' }, s.detail)),
           )
         : []),
     );
+    const found = shown.filter((s) => !s.request).length;
+    status.textContent = query ? (found ? `${found} ${found === 1 ? 'suggestion' : 'suggestions'}. Use up and down arrows, then Enter.` : 'No matching vehicles. You can request this one.') : '';
     if (active >= 0) input.setAttribute('aria-activedescendant', `ss-o${active}`);
     else input.removeAttribute('aria-activedescendant');
     list.children[active]?.scrollIntoView({ block: 'nearest' });

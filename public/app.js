@@ -13,7 +13,10 @@ async function main() {
   try {
     data = await getCatalog();
   } catch {
-    $('fields').textContent = 'Could not load vehicles. Please refresh.';
+    $('fields').removeAttribute('aria-busy');
+    $('smart-search-loading').placeholder = 'Unavailable';
+    $('fields').setAttribute('role', 'alert');
+    $('fields').textContent = 'Could not load vehicles. Please refresh the page.';
     return;
   }
 
@@ -34,7 +37,9 @@ async function main() {
     },
   });
 
-  $('search-root').append(createSearch({ data, onPick: (s) => (s.request ? selector.requestVehicle(parseFreeText(s.query, data)) : selector.setVehicle(s)) }).el);
+  $('fields').removeAttribute('aria-busy');
+  const onPick = (s) => (s.request ? selector.requestVehicle(parseFreeText(s.query, data)) : selector.setVehicle(s));
+  $('search-root').replaceChildren(createSearch({ data, onPick }).el);
 
   $('start-over').addEventListener('click', () => {
     forgetVehicle();

@@ -31,7 +31,8 @@ export function createCombobox({ label, placeholder, inputmode, getItems, onSele
   });
   const list = h('ul', { id: `${id}-list`, class: 'combo-list', role: 'listbox', 'aria-label': label, hidden: true });
   const toggle = h('button', { type: 'button', class: 'combo-toggle', tabindex: '-1', 'aria-label': `Show ${label} options` }, '▾');
-  const el = h('div', { class: 'field' }, h('label', { for: id }, label), h('div', { class: 'combo' }, input, toggle, list));
+  const status = h('div', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
+  const el = h('div', { class: 'field' }, h('label', { for: id }, label), h('div', { class: 'combo' }, input, toggle, list), status);
 
   function filtered() {
     const all = getItems();
@@ -51,6 +52,7 @@ export function createCombobox({ label, placeholder, inputmode, getItems, onSele
         : [h('li', { class: 'empty', role: 'presentation' }, 'No matches')]),
     );
     input.setAttribute('aria-activedescendant', active >= 0 ? `${id}-o${active}` : '');
+    status.textContent = shown.length ? `${shown.length} ${shown.length === 1 ? 'option' : 'options'} available` : 'No matches';
     list.children[active]?.scrollIntoView({ block: 'nearest' });
   }
 
@@ -70,6 +72,7 @@ export function createCombobox({ label, placeholder, inputmode, getItems, onSele
     list.hidden = true;
     input.setAttribute('aria-expanded', 'false');
     input.removeAttribute('aria-activedescendant');
+    status.textContent = '';
   }
 
   function choose(item, advance = true) {
