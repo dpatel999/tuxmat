@@ -7,9 +7,20 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <main id="app">
-    <h1>Find your fit</h1>
-    <p>Vehicle selector coming soon.</p>
+  <a class="skip" href="#fields">Skip to vehicle selector</a>
+  <header class="top"><span class="logo">TUXMAT</span></header>
+  <main>
+    <section class="selector" aria-labelledby="title">
+      <h1 id="title">Find your fit</h1>
+      <p class="lede">Pick what you know first. Start with the year, the make or the model.</p>
+      <form id="selector-form" onsubmit="return false" autocomplete="off">
+        <div id="fields" class="fields"></div>
+        <div id="options" class="options"></div>
+      </form>
+      <button type="button" id="start-over" class="link">Start over</button>
+    </section>
+    <section id="result" class="result" aria-label="Results"></section>
+    <div id="live" class="sr-only" role="status" aria-live="polite"></div>
   </main>
   <footer id="site-footer"></footer>
   <script type="module" src="/app.js"></script>
