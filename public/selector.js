@@ -87,7 +87,7 @@ export function createSelector({ catalog, fieldsRoot, optionsRoot, announce, onR
       fit = await getFit(state, options, abort.signal);
     } catch (err) {
       if (err.name === 'AbortError') return;
-      onResult({ status: 'error' });
+      onResult({ status: 'error' }, vehicleInfo());
       return;
     }
     if (mine !== token) return;
@@ -98,8 +98,14 @@ export function createSelector({ catalog, fieldsRoot, optionsRoot, announce, onR
       onResult(null);
       announce(fit.option.question);
     } else {
-      onResult(fit);
+      onResult(fit, vehicleInfo());
     }
+  }
+
+  /** What the result screens need to know about the current selection. */
+  function vehicleInfo() {
+    const optionLabels = questions.map((q) => q.choices.find((c) => c.value === options[q.key])?.label).filter(Boolean);
+    return { year: state.year, make: state.make, model: state.model, options: { ...options }, optionLabels };
   }
 
   function renderQuestions(focusKey) {
@@ -174,8 +180,17 @@ export function createSelector({ catalog, fieldsRoot, optionsRoot, announce, onR
     resolve({ focusQuestion: advance });
   }
 
+  /** Show the "not covered" screen for a vehicle that is not in the catalogue at all. */
+  function requestVehicle({ year, make, model }) {
+    for (const f of FIELDS) state[f.key] = null;
+    sync();
+    reset();
+    onResult({ status: 'not_covered', reason: 'not_listed' }, { year, make, model, options: {}, optionLabels: [] });
+  }
+
   return {
     setVehicle,
+    requestVehicle,
     clear() {
       for (const f of FIELDS) state[f.key] = null;
       sync();

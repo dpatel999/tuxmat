@@ -31,6 +31,13 @@ export function createSearch({ data, onPick }) {
     h('div', { class: 'combo' }, input, list),
   );
 
+  // Last row of the list, so a vehicle we do not list still has somewhere to go.
+  function withRequestRow(found) {
+    const q = input.value.trim();
+    if (q.length < 2) return found;
+    return [...found, { request: true, query: q, label: `Not listed? Request “${q}”`, detail: 'We’ll email you when it’s added' }];
+  }
+
   function render() {
     const query = input.value.trim();
     list.hidden = !query;
@@ -38,11 +45,9 @@ export function createSearch({ data, onPick }) {
     list.replaceChildren(
       ...(shown.length
         ? shown.map((s, i) =>
-            h('li', { id: `ss-o${i}`, role: 'option', class: i === active ? 'active' : '' }, h('span', { class: 'sug-label' }, s.label), h('span', { class: 'sug-detail' }, s.detail)),
+            h('li', { id: `ss-o${i}`, role: 'option', class: `${i === active ? 'active' : ''}${s.request ? ' request-row' : ''}` }, h('span', { class: 'sug-label' }, s.label), h('span', { class: 'sug-detail' }, s.detail)),
           )
-        : query
-          ? [h('li', { class: 'empty', role: 'presentation' }, 'No match. Use the fields below instead.')]
-          : []),
+        : []),
     );
     if (active >= 0) input.setAttribute('aria-activedescendant', `ss-o${active}`);
     else input.removeAttribute('aria-activedescendant');
@@ -58,7 +63,7 @@ export function createSearch({ data, onPick }) {
   }
 
   input.addEventListener('input', () => {
-    shown = suggest(input.value, data);
+    shown = withRequestRow(suggest(input.value, data));
     active = shown.length ? 0 : -1;
     render();
   });

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { suggest } from '../public/parse.js';
+import { suggest, parseFreeText } from '../public/parse.js';
 import { catalog, aliases } from '../server/fit.js';
 
 const data = { vehicles: catalog(), aliases };
@@ -63,4 +63,10 @@ test('years we do not cover are flagged, not hidden', () => {
 test('nonsense and empty input give nothing', () => {
   assert.deepEqual(suggest('', data), []);
   assert.deepEqual(suggest('zzzzqq', data), []);
+});
+
+test('unlisted vehicles are split into year, make and model for the request form', () => {
+  assert.deepEqual(parseFreeText('1999 lada niva', data), { year: 1999, make: 'Lada', model: 'Niva' });
+  assert.deepEqual(parseFreeText('toyota supra 2020', data), { year: 2020, make: 'Toyota', model: 'Supra' });
+  assert.deepEqual(parseFreeText('delorean', data), { year: null, make: '', model: 'Delorean' });
 });

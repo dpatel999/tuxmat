@@ -107,3 +107,26 @@ export function suggest(query, { vehicles, aliases = {} }, limit = 6) {
   }
   return out.slice(0, limit);
 }
+
+const cap = (w) => (w.length <= 3 && /\d/.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1));
+
+/**
+ * For vehicles we do not list: best-effort split of "1999 lada niva" into year, make and model,
+ * used to pre-fill the "request my vehicle" form. The customer can still edit every field.
+ */
+export function parseFreeText(query, { vehicles, aliases = {} }) {
+  const { year, tokens } = extractHints(query);
+  const makes = [...new Set(vehicles.map((v) => v.make))];
+  const words = tokens.map((t) => t.replace(/[^\p{L}\p{N}.\- ]/gu, '')).filter(Boolean);
+  const idx = words.findIndex((t) => aliases[compact(t)] || makes.some((m) => compact(m) === compact(t)));
+  let make = '';
+  let rest = words;
+  if (idx >= 0) {
+    make = aliases[compact(words[idx])] ?? makes.find((m) => compact(m) === compact(words[idx]));
+    rest = words.filter((_, i) => i !== idx);
+  } else if (words.length > 1) {
+    make = cap(words[0]);
+    rest = words.slice(1);
+  }
+  return { year, make, model: rest.map(cap).join(' ') };
+}
