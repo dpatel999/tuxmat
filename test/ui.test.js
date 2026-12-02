@@ -132,6 +132,7 @@ test('smart search fills everything and pre-answers the questions', async () => 
   assert.deepEqual(['Year', 'Make', 'Model'].map((l) => field(l).value), ['2023', 'Tesla', 'Model Y']);
   assert.equal($('[data-key="seats"] input:checked').value, '7');
   assert.ok($$('.product h3').some((h3) => h3.textContent === 'Third Row Mats'));
+  assert.doesNotMatch($('#result').textContent, /null|undefined/, 'no stray "null" text on the result screen');
 });
 
 test('the "/" shortcut jumps to search', async () => {

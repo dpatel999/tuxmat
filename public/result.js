@@ -50,7 +50,8 @@ export function renderResult(root, fit, ctx = {}) {
 
   const v = fit.vehicle;
   const heading = title(root, `Fits your ${v.year} ${v.make} ${v.model}`);
-  root.append(
+  // Native append() would print null as the text "null", so optional parts are filtered out.
+  const parts = [
     h('div', { class: 'result-head' }, heading, ctx.vehicle?.optionLabels?.length ? h('p', { class: 'chips' }, ctx.vehicle.optionLabels.map((l) => h('span', { class: 'chip' }, l))) : null),
     ctx.quiet ? h('p', { class: 'saved-note' }, 'Remembered from your last visit. Not your vehicle? Use “Start over”.') : null,
     h('p', { class: 'result-sub' }, `${fit.products.length} products made for this exact vehicle. Sample selection:`),
@@ -61,7 +62,8 @@ export function renderResult(root, fit, ctx = {}) {
         h('li', { class: 'product' }, art(p.id), h('div', {}, h('h3', {}, p.name), h('p', {}, p.description), h('p', { class: 'price' }, `From ${money(p.price)}`))),
       ),
     ),
-  );
+  ];
+  root.append(...parts.filter(Boolean));
   reveal(heading, root, ctx);
 }
 

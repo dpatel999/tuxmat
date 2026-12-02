@@ -2,7 +2,7 @@
 
 A faster, friendlier rebuild of the [tuxmat.com](https://www.tuxmat.com) "Shop for your vehicle" selector.
 
-- **Live site:** [_add the link after deploying_](https://tuxmat-selector.onrender.com/)
+- **Live site:** https://tuxmat-selector.onrender.com/ (free tier: the first load after a quiet spell can take ~30 seconds while the server wakes up)
 - **Deployed commit:** shown in the site footer
 - Progress log and decisions: [TASK.md](TASK.md)
 
@@ -10,7 +10,7 @@ A faster, friendlier rebuild of the [tuxmat.com](https://www.tuxmat.com) "Shop f
 
 - Find a vehicle by **year, make and model**, plus a **fit question only when it changes the fit** (gas or hybrid, AWD or FWD, seat count, cab style, doors).
 - **Result screen** with sample products that fit that exact vehicle (a 7-seat Model Y gets third-row mats; a 5-seat one does not).
-- **"Not covered yet" screen** with an email form to request the vehicle, reachable from three paths: unlisted vehicle, uncovered year, or the "Not listed?" row in search.
+- **"Not covered yet" screen** with an email form to request the vehicle, reachable from four paths: unlisted vehicle, uncovered year, the "Not listed?" row in search, or the always-visible "Vehicle not listed? Request it" button.
 - **Remembers your vehicle** after a reload (and forgets it on "Start over").
 - **Own back-end API** serves the vehicle data and saves vehicle requests.
 - **Mobile and desktop**, fully **keyboard operable**, axe-core clean (see below).
@@ -67,7 +67,7 @@ No build step and no database to set up. Set `PORT` to change the port and `REQU
 
 ## Tests
 
-`npm test` runs 48 tests:
+`npm test` runs 49 tests:
 
 - **Data integrity** (`test/data.test.js`): unique names, valid year ranges, options that make sense, products that reference real options.
 - **API** (`test/api.test.js`): option sequencing, year-specific options, case-insensitive matching, not-covered reasons, request validation and de-duplication, malformed JSON.
