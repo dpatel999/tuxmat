@@ -137,3 +137,8 @@ body { overflow-wrap: anywhere; }
 #site-footer { max-width: 56rem; margin: 0 auto; padding: 1rem; color: var(--muted); font-size: .85rem; text-align: center; }
 #site-footer p { margin: 0; }
 #site-footer code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: .05rem .35rem; }
+
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-top: 1rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+.form-actions .link { margin-top: 0; }
+.btn.small { min-height: 2.75rem; padding: .5rem 1.1rem; font-size: .95rem; margin-right: 0; }
+@media (max-width: 480px) { .form-actions .btn { width: 100%; order: -1; } .form-actions { justify-content: center; } }

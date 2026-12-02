@@ -90,3 +90,4 @@ Each step = at least one commit, pushed.
 - [ ] Deploy (Render Blueprint from `render.yaml`), then confirm footer hash == latest pushed commit
 - [ ] Put the live URL into README ("Live site") and push
 - [ ] Fill in `EMAIL_DRAFT.md` and send within 24 hours of receiving the brief; stop pushing after the deadline
+- 2026-12-03: Live site checked (https://tuxmat-selector.onrender.com): page, API and footer hash `2c101cf` match `origin/main`. Added an always-visible **"Vehicle not listed? Request it"** button next to "Start over" (`.form-actions`): opens the request form prefilled from the search box text, or else from the fields selected so far. Stacked above Start over on phones. 49 tests.

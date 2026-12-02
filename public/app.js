@@ -41,6 +41,12 @@ async function main() {
   const onPick = (s) => (s.request ? selector.requestVehicle(parseFreeText(s.query, data)) : selector.setVehicle(s));
   $('search-root').replaceChildren(createSearch({ data, onPick }).el);
 
+  // Always-visible way to request a vehicle: uses what is typed in search, else what is selected so far.
+  $('not-listed').addEventListener('click', () => {
+    const typed = document.getElementById('smart-search')?.value.trim();
+    selector.requestVehicle(typed ? parseFreeText(typed, data) : selector.current());
+  });
+
   $('start-over').addEventListener('click', () => {
     forgetVehicle();
     selector.clear();

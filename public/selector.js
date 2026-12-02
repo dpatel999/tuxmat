@@ -189,6 +189,7 @@ export function createSelector({ catalog, fieldsRoot, optionsRoot, announce, onR
   }
 
   return {
+    current: () => ({ year: state.year, make: state.make, model: state.model }),
     setVehicle,
     requestVehicle,
     clear() {

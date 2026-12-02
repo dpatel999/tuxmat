@@ -211,3 +211,23 @@ test('a corrupted or outdated saved vehicle is ignored', async () => {
   assert.equal(heading(), undefined);
   assert.equal(field('Make').value, '');
 });
+
+test('"Vehicle not listed?" button sits next to Start over and opens the request form prefilled', async () => {
+  await boot();
+  const actions = $('.form-actions');
+  assert.ok(actions.contains(document.getElementById('start-over')) && actions.contains(document.getElementById('not-listed')));
+
+  // From what is selected so far...
+  type(field('Make'), 'tesla');
+  key(field('Make'), 'Enter');
+  document.getElementById('not-listed').click();
+  await waitFor(() => heading() === 'Not covered yet');
+  assert.equal(document.getElementById('rq-make').value, 'Tesla');
+  assert.equal(document.getElementById('rq-year').value, '');
+
+  // ...or from whatever is typed in the search box.
+  type($('#smart-search'), '2019 saab 9-3');
+  document.getElementById('not-listed').click();
+  await waitFor(() => document.getElementById('rq-make').value === 'Saab');
+  assert.deepEqual(['rq-year', 'rq-make', 'rq-model'].map((id) => document.getElementById(id).value), ['2019', 'Saab', '9-3']);
+});
