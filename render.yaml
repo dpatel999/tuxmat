@@ -1,0 +1,13 @@
+# Render Blueprint: one web service runs both the API and the front-end.
+# Render sets RENDER_GIT_COMMIT automatically, which is what the footer shows.
+services:
+  - type: web
+    name: tuxmat-selector
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"

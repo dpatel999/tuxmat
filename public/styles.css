@@ -133,3 +133,7 @@ body { overflow-wrap: anywhere; }
 @media (forced-colors: active) {
   .combo-list li.active, .choice input:checked + span { outline: 2px solid Highlight; }
 }
+
+#site-footer { max-width: 56rem; margin: 0 auto; padding: 1rem; color: var(--muted); font-size: .85rem; text-align: center; }
+#site-footer p { margin: 0; }
+#site-footer code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: .05rem .35rem; }

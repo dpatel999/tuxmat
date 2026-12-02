@@ -7,10 +7,12 @@ const yearParam = (v) => {
   return Number.isInteger(n) ? n : undefined;
 };
 
-export function createApiRouter({ requestsStore }) {
+export function createApiRouter({ requestsStore, version }) {
   const api = Router();
 
   api.get('/health', (_req, res) => res.json({ ok: true }));
+
+  api.get('/version', (_req, res) => res.json(version));
 
   api.get('/years', (_req, res) => res.json({ years: listYears() }));
 
