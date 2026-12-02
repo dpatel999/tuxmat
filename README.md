@@ -2,7 +2,7 @@
 
 A faster, friendlier rebuild of the [tuxmat.com](https://www.tuxmat.com) "Shop for your vehicle" selector.
 
-- **Live site:** _add the link after deploying_
+- **Live site:** [_add the link after deploying_](https://tuxmat-selector.onrender.com/)
 - **Deployed commit:** shown in the site footer
 - Progress log and decisions: [TASK.md](TASK.md)
 
@@ -29,16 +29,16 @@ This version replaces that with:
 
 ## Vehicles to try
 
-| Try | What it shows |
-|---|---|
-| **2025 Toyota Camry** | Two chained questions: gas or hybrid, then AWD or FWD |
-| **2024 Toyota Camry** | The drivetrain question disappears: it only applies to 2025 |
-| **2023 Tesla Model Y** | 5 or 7 seats; choose 7 and "Third Row Mats" appears |
-| **2022 Ford F-150** | Cab style question, and a Truck Bed Mat in the results |
-| **2023 Chevrolet Tahoe** | 7 or 8 seats |
-| **2021 Honda Civic** | No questions at all: straight to the result |
-| **1999 Toyota Camry** | Year not covered, with "Use 2025 instead" buttons |
-| **Lada Niva** (type it in search, pick "Not listed? Request…") | The email request flow |
+| Try                                                            | What it shows                                               |
+| -------------------------------------------------------------- | ----------------------------------------------------------- |
+| **2025 Toyota Camry**                                          | Two chained questions: gas or hybrid, then AWD or FWD       |
+| **2024 Toyota Camry**                                          | The drivetrain question disappears: it only applies to 2025 |
+| **2023 Tesla Model Y**                                         | 5 or 7 seats; choose 7 and "Third Row Mats" appears         |
+| **2022 Ford F-150**                                            | Cab style question, and a Truck Bed Mat in the results      |
+| **2023 Chevrolet Tahoe**                                       | 7 or 8 seats                                                |
+| **2021 Honda Civic**                                           | No questions at all: straight to the result                 |
+| **1999 Toyota Camry**                                          | Year not covered, with "Use 2025 instead" buttons           |
+| **Lada Niva** (type it in search, pick "Not listed? Request…") | The email request flow                                      |
 
 Smart search to try: `24 camry hybrid`, `7 seat model y 2023`, `chevy tahoe`, `f150 supercrew`, `mach e`, `toy` (partial typing).
 
@@ -57,13 +57,13 @@ No build step and no database to set up. Set `PORT` to change the port and `REQU
 
 ## API
 
-| Endpoint | Purpose |
-|---|---|
-| `GET /api/years`, `/api/makes?year=`, `/api/models?make=&year=` | Dropdown data |
-| `GET /api/catalog` | Whole catalogue (small) with each model's options and make aliases, for any-order filtering and search |
-| `GET /api/fit?year=&make=&model=&fuel=...` | `covered` with products, `needs_option` with the next question, or `not_covered` with a reason. Extra query params are fit answers |
-| `POST /api/requests` | Save a vehicle request `{email, year, make, model, options?}`. Validated, de-duplicated, `201` new / `200` duplicate / `400` with per-field errors |
-| `GET /api/version` | The deployed commit |
+| Endpoint                                                        | Purpose                                                                                                                                            |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/years`, `/api/makes?year=`, `/api/models?make=&year=` | Dropdown data                                                                                                                                      |
+| `GET /api/catalog`                                              | Whole catalogue (small) with each model's options and make aliases, for any-order filtering and search                                             |
+| `GET /api/fit?year=&make=&model=&fuel=...`                      | `covered` with products, `needs_option` with the next question, or `not_covered` with a reason. Extra query params are fit answers                 |
+| `POST /api/requests`                                            | Save a vehicle request `{email, year, make, model, options?}`. Validated, de-duplicated, `201` new / `200` duplicate / `400` with per-field errors |
+| `GET /api/version`                                              | The deployed commit                                                                                                                                |
 
 ## Tests
 
