@@ -4,3 +4,4 @@ node_modules/
 *.log
 data/requests.json
 .claude/
+EMAIL_DRAFT.md

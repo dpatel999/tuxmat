@@ -66,7 +66,7 @@ Each step = at least one commit, pushed.
 - [x] **Step 9** — Responsive polish and accessibility pass
 - [x] **Step 10** — Front-end/E2E tests
 - [~] **Step 11** — Footer commit hash, deploy, verify live site
-- [ ] **Step 12** — Final README (setup, design decisions, vehicles to try, AI tools used) and email reply
+- [~] **Step 12** — Final README (setup, design decisions, vehicles to try, AI tools used) and email reply
 
 ## Decisions log
 - 2026-12-01: Tracking file is `TASK.md`. Repo is its own git repo inside `tuxmat/`.
@@ -83,3 +83,10 @@ Each step = at least one commit, pushed.
 - 2026-12-02: **Responsive + a11y pass.** Added: loading state for search (disabled "Loading vehicles…" input, `aria-busy` on fields) and an error state if the catalogue fails; `<noscript>` message; screen-reader announcements for option counts ("5 options available", "2 suggestions") and for the next fit question/result; `aria-selected` on search options; placeholder contrast fix; 44px+ touch targets; shorter search placeholder that fits 320px; forced-colors support. Verified in the browser: **axe-core 4.10 (WCAG 2.0/2.1 A+AA + best-practice) reports 0 violations** on the empty page, with the search list open, and on a result; no horizontal scroll at 320px, 768px and desktop; focus lands on the result heading after a result. Keyboard path (`/` -> type -> Enter -> Space -> result) works with no mouse. Not done: manual screen-reader pass (VoiceOver), dark mode.
 - 2026-12-02: **Front-end/integration tests** (`test/ui.test.js`, 11 tests). The real Express server plus the real `public/` code running in jsdom (dev dependency), driven by keyboard events only. Covers: loading state, any-order fields with auto-filled make and focus jump, arrow keys/Escape, the full keyboard-only journey to a result with focus on the heading, smart search pre-answering options, the `/` shortcut, uncovered-year screen with "Use 2025 instead", the request form (prefill, validation, saved by the API), persistence across a simulated reload, Start over, and rejection of stale saved data. Chose jsdom over Playwright: no browser download, runs in ~1s, easy in CI. Trade-off: no real layout/rendering, so visual checks stay manual (done in the browser pane). Total **43 tests**, all green. Added GitHub Actions workflow (`.github/workflows/ci.yml`) running `npm ci && npm test`.
 - 2026-12-02: **Footer commit hash** done: `server/version.js` reads the host's commit env var (Render/Railway/Vercel/GIT_COMMIT/...), falls back to `git rev-parse HEAD` (+`-dirty` if uncommitted), and the server writes it into `index.html` (`{{COMMIT_SHORT}}`), so it works without JS; HTML-escaped. `GET /api/version` too. 5 new tests, **48 total**. `render.yaml` Blueprint added. **Still to do for Step 11 (needs the user's accounts):** push to public GitHub, create the Render service, confirm the live footer hash equals the pushed commit. Known: on Render's free tier the requests JSON file resets on each deploy (documented in README).
+- 2026-12-02: **Final README written** (what it does, creative idea, vehicles to try, setup, API, tests, accessibility, design decisions, limitations, AI tools). `EMAIL_DRAFT.md` (git-ignored) holds the reply with `<LIVE_URL>`, `<GITHUB_URL>`, `<YOUR NAME>` placeholders.
+
+## Submission checklist (remaining, needs the user)
+- [ ] Create public GitHub repo, add remote, `git push -u origin main` (no force-push, no squash)
+- [ ] Deploy (Render Blueprint from `render.yaml`), then confirm footer hash == latest pushed commit
+- [ ] Put the live URL into README ("Live site") and push
+- [ ] Fill in `EMAIL_DRAFT.md` and send within 24 hours of receiving the brief; stop pushing after the deadline
