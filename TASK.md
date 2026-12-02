@@ -56,7 +56,7 @@ Each step = at least one commit, pushed.
 
 - [x] **Step 0** — Research current site, write this tracker, first commit
 - [x] **Step 1** — Project scaffold: stack, folder layout, README skeleton, lint/test setup
-- [ ] **Step 2** — Mock vehicle data + product data (shape supports options that change fit)
+- [x] **Step 2** — Mock vehicle data + product data (shape supports options that change fit)
 - [ ] **Step 3** — Back-end API: `GET /api/vehicles/...`, `POST /api/requests`, storage, validation
 - [ ] **Step 4** — API tests
 - [ ] **Step 5** — Front-end selector: dropdown/combobox flow, keyboard support
@@ -74,3 +74,4 @@ Each step = at least one commit, pushed.
 ## AI tools used
 - Claude Code (Claude Sonnet 5.5) — planning, research, code generation, review.
 - 2026-12-02: Stack = Node 24 + Express 5, plain HTML/CSS/JS front-end (no build step), `node:test` for tests. One server serves API and static files, so deploy is a single service.
+- 2026-12-02: Mock data lives in `data/` (JS modules). 14 makes, ~45 models. Only fit-changing options are modelled (fuel, drivetrain, seats, cab, doors), each with a plain-language `question` and a `why`. Options can be limited to certain years (e.g. Camry drivetrain only 2025). Coverage gaps (e.g. year outside range, unlisted model) drive the "not covered" screen. NHTSA vPIC skipped for selection because it has no fit data; may be used later for VIN decode.
