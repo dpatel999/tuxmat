@@ -9,7 +9,7 @@ Requires Node 20+.
 ```bash
 npm install
 npm start        # http://localhost:3000
-npm test
+npm test         # API, data, parser, storage and UI tests (Node's built-in runner)
 ```
 
 ## API
