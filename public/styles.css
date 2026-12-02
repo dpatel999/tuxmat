@@ -69,3 +69,16 @@ h1 { margin: 0 0 .25rem; font-size: 1.75rem; }
 .product-list { padding-left: 1.2rem; }
 @media (prefers-reduced-motion: no-preference) { .result > * { animation: rise .25s ease-out; } }
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+
+/* Smart search */
+.search label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.search-input {
+  width: 100%; min-height: 3.25rem; padding: .7rem .9rem; font: inherit; font-size: 1.05rem;
+  border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: inherit;
+}
+kbd { font: inherit; font-size: .8rem; border: 1px solid #8a877f; border-radius: 4px; padding: 0 .35rem; color: var(--muted); }
+.search .combo-list li { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.sug-detail { font-size: .85rem; opacity: .75; white-space: nowrap; }
+.or { display: flex; align-items: center; gap: .75rem; margin: 1.25rem 0 1rem; color: var(--muted); font-size: .9rem; }
+.or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+@media (max-width: 480px) { .search .combo-list li { flex-direction: column; gap: .1rem; } }

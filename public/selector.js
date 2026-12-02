@@ -148,7 +148,34 @@ export function createSelector({ catalog, fieldsRoot, optionsRoot, announce, onR
     optionsRoot.querySelector(`[data-key="${key}"] input:checked`)?.focus();
   }
 
+  /** Apply a suggestion from the smart search. Any field may be missing. */
+  function setVehicle({ year, make, model, options: hinted = {} }, { advance = true } = {}) {
+    state.year = year ?? null;
+    state.make = make ?? null;
+    state.model = model ?? null;
+    options = { ...hinted };
+    questions = [];
+    sync();
+
+    const empty = FIELDS.find((f) => state[f.key] == null);
+    if (empty) {
+      renderQuestions();
+      onResult(null);
+      if (advance) combos[empty.key].input.focus();
+      return;
+    }
+    // Show the questions already answered by the search, plus the first one still open.
+    const vehicle = catalog.find((v) => v.make === state.make && v.model === state.model);
+    const applicable = (vehicle?.options ?? []).filter((o) => !o.years || (state.year >= o.years[0] && state.year <= o.years[1]));
+    const firstOpen = applicable.findIndex((o) => options[o.key] === undefined);
+    questions = applicable.filter((o, i) => options[o.key] !== undefined || i === firstOpen);
+    renderQuestions();
+    onResult(null);
+    resolve({ focusQuestion: advance });
+  }
+
   return {
+    setVehicle,
     clear() {
       for (const f of FIELDS) state[f.key] = null;
       sync();

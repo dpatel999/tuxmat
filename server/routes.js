@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { catalog, listMakes, listModels, listYears, resolveFit } from './fit.js';
+import { aliases, catalog, listMakes, listModels, listYears, resolveFit } from './fit.js';
 import { validateRequest } from './requests-store.js';
 
 const yearParam = (v) => {
@@ -21,7 +21,7 @@ export function createApiRouter({ requestsStore }) {
   });
 
   // Whole catalogue in one small response, for any-order filtering and smart search.
-  api.get('/catalog', (_req, res) => res.json({ vehicles: catalog() }));
+  api.get('/catalog', (_req, res) => res.json({ vehicles: catalog(), aliases }));
 
   // Every query param other than year/make/model is treated as a fit option (fuel=hybrid).
   api.get('/fit', (req, res) => {

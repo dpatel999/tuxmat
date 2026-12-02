@@ -4,7 +4,7 @@ async function json(url, init) {
   return res.json();
 }
 
-export const getCatalog = () => json('/api/catalog').then((d) => d.vehicles);
+export const getCatalog = () => json('/api/catalog'); // { vehicles, aliases }
 
 export function getFit({ year, make, model }, options = {}, signal) {
   const params = new URLSearchParams({ year, make, model, ...options });

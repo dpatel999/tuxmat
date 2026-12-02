@@ -1,4 +1,4 @@
-import { makes } from '../data/vehicles.js';
+import { makes, makeAliases } from '../data/vehicles.js';
 import { products } from '../data/products.js';
 
 const norm = (s) => String(s ?? '').trim().toLowerCase();
@@ -42,9 +42,11 @@ export function listModels(makeName, year) {
 /** Flat list used by the client for fast any-order filtering and search. */
 export function catalog() {
   return makes.flatMap((make) =>
-    make.models.map((m) => ({ make: make.name, model: m.name, years: m.years, body: m.body })),
+    make.models.map((m) => ({ make: make.name, model: m.name, years: m.years, body: m.body, options: m.options })),
   );
 }
+
+export const aliases = makeAliases;
 
 export function productsFor(model, chosen) {
   return products.filter((p) => {
