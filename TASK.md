@@ -1,0 +1,75 @@
+# TuxMat Vehicle Selector — Task Tracker
+
+Deadline: **24 hours from receiving the email.** Commits pushed after that are not reviewed.
+Started: 2026-12-01. Update the "Deadline" line with the exact timestamp once known.
+
+## Rules (from the brief)
+- [ ] New public GitHub repo, created after receiving the email
+- [ ] Commit and push regularly. **No squash, no force-push** (they read the push history)
+- [ ] Deployed commit hash shown in the site footer
+- [ ] Reply to the email with: live link, GitHub link, README
+- [ ] README has: setup steps, design decisions, vehicles to try, **AI tools used**
+
+## Research: how tuxmat.com's selector works today
+Observed on 2026-12-01 (Shopify storefront).
+
+- Homepage hero bar: "Shop for your vehicle" with three native `<select>`s (Year, Make, Model) and a **Find Your TuxMat** button.
+- Year list is long (2027 → 1948, with gaps). Make list is a flat list of ~45 makes.
+- Selecting year + make reveals the model list; some models then reveal extra **"Option"** dropdowns
+  (e.g. Camry → Gas/Hybrid, then AWD/FWD). Option labels are generic ("Option"), not "Fuel" / "Drivetrain".
+- Form field names are Shopify metafield filters: `filter.p.m.category.year|make|model|prop1|prop2`.
+- The selector is rendered 3 times in the DOM (desktop, mobile, sticky), each a separate set of selects.
+
+### Pain points to fix
+1. Always 3+ dropdown steps, strict order: Year → Make → Model. Users who know the model must still pick a year first.
+2. Native selects: no typing to search, 80+ year rows, hard to use on mobile.
+3. Extra options are labelled just "Option" — customers don't know what is being asked.
+4. Selection is not obviously remembered or shown after you leave the bar.
+5. No clear "we don't have your car" path (to verify on the result page).
+6. Button is enabled/visible before the form is complete (no guidance on what is missing).
+
+## Scope (MUST HAVE)
+- [ ] Find vehicle by year, make, model + trim/seating option where it changes the fit
+- [ ] Result screen with sample products that fit
+- [ ] "Not covered yet" screen with email request form
+- [ ] Selected vehicle persisted across page reload
+- [ ] Own back-end API: serves vehicle data, saves vehicle requests
+- [ ] Mobile + desktop
+- [ ] Fully keyboard-operable (focus order, visible focus, ARIA)
+- [ ] A few automated tests
+
+## CREATIVE (focus area)
+Goal: make the selector faster and easier than 3 dropdowns. Candidate ideas:
+
+| # | Idea | Why it helps | Cost |
+|---|------|--------------|------|
+| A | **One smart search box**: type "24 camry hybrid" and it parses year/make/model/option | One field instead of 4+ steps; keyboard friendly | Medium |
+| B | **Any-order selection**: pick whichever you know first (make or model); the other fields filter to valid values | Matches how people think | Low |
+| C | **Plain-language options**: "Gas or Hybrid?", "AWD or FWD?", "5 or 7 seats?" with a one-line reason why it affects fit | Removes the confusing "Option" label | Low |
+| D | **Recent / saved garage**: remember several vehicles, one-tap switch | Repeat buyers, multi-car households | Low |
+| E | **VIN / plate decode** via NHTSA vPIC | Zero guessing | Medium |
+
+**Chosen plan:** A + C as the headline (smart search with plain-language follow-up questions), B comes free from the search design, D if time allows. Final choice is recorded in the README.
+
+## Plan (step by step)
+Each step = at least one commit, pushed.
+
+- [x] **Step 0** — Research current site, write this tracker, first commit
+- [ ] **Step 1** — Project scaffold: stack, folder layout, README skeleton, lint/test setup
+- [ ] **Step 2** — Mock vehicle data + product data (shape supports options that change fit)
+- [ ] **Step 3** — Back-end API: `GET /api/vehicles/...`, `POST /api/requests`, storage, validation
+- [ ] **Step 4** — API tests
+- [ ] **Step 5** — Front-end selector: dropdown/combobox flow, keyboard support
+- [ ] **Step 6** — Creative feature: smart search + plain-language option questions
+- [ ] **Step 7** — Result screen (sample products) and "not covered" screen (email request)
+- [ ] **Step 8** — Persist selected vehicle (localStorage) and restore on reload
+- [ ] **Step 9** — Responsive polish and accessibility pass
+- [ ] **Step 10** — Front-end/E2E tests
+- [ ] **Step 11** — Footer commit hash, deploy, verify live site
+- [ ] **Step 12** — Final README (setup, design decisions, vehicles to try, AI tools used) and email reply
+
+## Decisions log
+- 2026-12-01: Tracking file is `TASK.md`. Repo is its own git repo inside `tuxmat/`.
+
+## AI tools used
+- Claude Code (Claude Sonnet 5.5) — planning, research, code generation, review.
