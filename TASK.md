@@ -55,7 +55,7 @@ Goal: make the selector faster and easier than 3 dropdowns. Candidate ideas:
 Each step = at least one commit, pushed.
 
 - [x] **Step 0** — Research current site, write this tracker, first commit
-- [ ] **Step 1** — Project scaffold: stack, folder layout, README skeleton, lint/test setup
+- [x] **Step 1** — Project scaffold: stack, folder layout, README skeleton, lint/test setup
 - [ ] **Step 2** — Mock vehicle data + product data (shape supports options that change fit)
 - [ ] **Step 3** — Back-end API: `GET /api/vehicles/...`, `POST /api/requests`, storage, validation
 - [ ] **Step 4** — API tests
@@ -73,3 +73,4 @@ Each step = at least one commit, pushed.
 
 ## AI tools used
 - Claude Code (Claude Sonnet 5.5) — planning, research, code generation, review.
+- 2026-12-02: Stack = Node 24 + Express 5, plain HTML/CSS/JS front-end (no build step), `node:test` for tests. One server serves API and static files, so deploy is a single service.
