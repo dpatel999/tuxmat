@@ -57,8 +57,8 @@ Each step = at least one commit, pushed.
 - [x] **Step 0** — Research current site, write this tracker, first commit
 - [x] **Step 1** — Project scaffold: stack, folder layout, README skeleton, lint/test setup
 - [x] **Step 2** — Mock vehicle data + product data (shape supports options that change fit)
-- [ ] **Step 3** — Back-end API: `GET /api/vehicles/...`, `POST /api/requests`, storage, validation
-- [ ] **Step 4** — API tests
+- [x] **Step 3** — Back-end API: `GET /api/vehicles/...`, `POST /api/requests`, storage, validation
+- [x] **Step 4** — API tests
 - [ ] **Step 5** — Front-end selector: dropdown/combobox flow, keyboard support
 - [ ] **Step 6** — Creative feature: smart search + plain-language option questions
 - [ ] **Step 7** — Result screen (sample products) and "not covered" screen (email request)
@@ -75,3 +75,4 @@ Each step = at least one commit, pushed.
 - Claude Code (Claude Sonnet 5.5) — planning, research, code generation, review.
 - 2026-12-02: Stack = Node 24 + Express 5, plain HTML/CSS/JS front-end (no build step), `node:test` for tests. One server serves API and static files, so deploy is a single service.
 - 2026-12-02: Mock data lives in `data/` (JS modules). 14 makes, ~45 models. Only fit-changing options are modelled (fuel, drivetrain, seats, cab, doors), each with a plain-language `question` and a `why`. Options can be limited to certain years (e.g. Camry drivetrain only 2025). Coverage gaps (e.g. year outside range, unlisted model) drive the "not covered" screen. NHTSA vPIC skipped for selection because it has no fit data; may be used later for VIN decode.
+- 2026-12-02: API (`server/routes.js`): `GET /api/years|makes|models|catalog`, `GET /api/fit` (returns `covered` / `needs_option` with the next question / `not_covered` with a reason), `POST /api/requests`. Requests are stored in a JSON file (`REQUESTS_FILE`, default `data/requests.json`, git-ignored), de-duplicated, with serialised writes. A JSON file is fine for a demo; the store is isolated so it could swap to a database. Step 4 (API tests) was done together with Step 3: 18 tests passing.
