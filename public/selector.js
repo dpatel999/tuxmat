@@ -78,7 +78,7 @@ export function createSelector({ catalog, fieldsRoot, optionsRoot, announce, onR
     renderQuestions();
   }
 
-  async function resolve({ focusQuestion = false } = {}) {
+  async function resolve({ focusQuestion = false, quiet = false } = {}) {
     abort?.abort();
     abort = new AbortController();
     const mine = ++token;
@@ -87,7 +87,7 @@ export function createSelector({ catalog, fieldsRoot, optionsRoot, announce, onR
       fit = await getFit(state, options, abort.signal);
     } catch (err) {
       if (err.name === 'AbortError') return;
-      onResult({ status: 'error' }, vehicleInfo());
+      onResult({ status: 'error' }, vehicleInfo(), { quiet });
       return;
     }
     if (mine !== token) return;
@@ -98,7 +98,7 @@ export function createSelector({ catalog, fieldsRoot, optionsRoot, announce, onR
       onResult(null);
       announce(fit.option.question);
     } else {
-      onResult(fit, vehicleInfo());
+      onResult(fit, vehicleInfo(), { quiet });
     }
   }
 
@@ -155,7 +155,7 @@ export function createSelector({ catalog, fieldsRoot, optionsRoot, announce, onR
   }
 
   /** Apply a suggestion from the smart search. Any field may be missing. */
-  function setVehicle({ year, make, model, options: hinted = {} }, { advance = true } = {}) {
+  function setVehicle({ year, make, model, options: hinted = {} }, { advance = true, quiet = false } = {}) {
     state.year = year ?? null;
     state.make = make ?? null;
     state.model = model ?? null;
@@ -177,7 +177,7 @@ export function createSelector({ catalog, fieldsRoot, optionsRoot, announce, onR
     questions = applicable.filter((o, i) => options[o.key] !== undefined || i === firstOpen);
     renderQuestions();
     onResult(null);
-    resolve({ focusQuestion: advance });
+    resolve({ focusQuestion: advance, quiet });
   }
 
   /** Show the "not covered" screen for a vehicle that is not in the catalogue at all. */

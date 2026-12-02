@@ -114,3 +114,4 @@ kbd { font: inherit; font-size: .8rem; border: 1px solid #8a877f; border-radius:
 .success p { margin: 0; }
 .success:focus { outline: 3px solid var(--focus); }
 .combo-list li.request-row { border-top: 1px solid var(--line); margin-top: .25rem; font-style: italic; }
+.saved-note { margin: 0 0 .5rem; font-size: .9rem; color: var(--muted); }

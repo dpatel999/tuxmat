@@ -32,7 +32,8 @@ function title(root, text) {
   return heading;
 }
 
-function reveal(heading, root) {
+function reveal(heading, root, ctx) {
+  if (ctx.quiet) return; // restoring a saved vehicle on page load: do not steal scroll or focus
   root.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
   heading.focus({ preventScroll: true });
 }
@@ -51,6 +52,7 @@ export function renderResult(root, fit, ctx = {}) {
   const heading = title(root, `Fits your ${v.year} ${v.make} ${v.model}`);
   root.append(
     h('div', { class: 'result-head' }, heading, ctx.vehicle?.optionLabels?.length ? h('p', { class: 'chips' }, ctx.vehicle.optionLabels.map((l) => h('span', { class: 'chip' }, l))) : null),
+    ctx.quiet ? h('p', { class: 'saved-note' }, 'Remembered from your last visit. Not your vehicle? Use “Start over”.') : null,
     h('p', { class: 'result-sub' }, `${fit.products.length} products made for this exact vehicle. Sample selection:`),
     h(
       'ul',
@@ -60,7 +62,7 @@ export function renderResult(root, fit, ctx = {}) {
       ),
     ),
   );
-  reveal(heading, root);
+  reveal(heading, root, ctx);
 }
 
 function renderNotCovered(root, fit, ctx) {
@@ -82,7 +84,7 @@ function renderNotCovered(root, fit, ctx) {
   }
 
   root.append(h('p', {}, 'Tell us what you drive and we’ll email you as soon as a fit is ready. No spam, just that one email.'), requestForm(v));
-  reveal(heading, root);
+  reveal(heading, root, ctx);
 }
 
 function requestForm(v) {
